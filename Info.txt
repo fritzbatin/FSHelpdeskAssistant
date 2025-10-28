@@ -1,0 +1,125 @@
+--
+Application
+-Configuration
+-Error
+-Maintenance
+Data
+-AML Audit Trail
+-AML Encoding/Error
+-BCP Mass Upload
+-BRS Exceptions
+-Comission Adjustment
+-Data Error
+-MDRT-Level New Recruit
+-TLA Processing
+Hardware Error
+-AVR
+-Barcode Scanner
+-Desktop PC
+-Ethernet Network Cable
+-Pheripherals
+Network
+-LAN
+-VPN
+-Wireless
+-Maintenance
+-Firewall
+Connectivity
+-Downtime
+-Slowdown
+-Driver Update
+-Credential
+-Desktop PC
+Database Error
+Server Error
+Inquiry/Clarification
+Reports
+Security Incident
+Enhancement Request
+Batch Error
+
+Excel Tempalte:
+├── Suggested Errors
+│   └── Application
+│   └── Category
+│   └── Subcategory
+│   └── Suggested Error Titles
+│   └── Module
+│   └── Keyword
+├── SME
+│   └── Application
+│   └── Assign To
+│   └── BA
+│   └── L3
+│   └── Function
+├── Category Reference
+│   └── Category
+│   └── Subcategory
+
+FSHelpdeskAssistant.sln
+│
+├── FSHelpdeskAssistant.Core/           # Shared logic for Desktop & Web
+│   ├── Interfaces/
+│   │   ├── ISuggestionService.cs
+│   │   ├── ISMEProvider.cs
+│   │   └── ICategoryService.cs
+│   │
+│   ├── Models/
+│   │   ├── TicketData.cs
+│   │   ├── Suggestion.cs
+│   │   ├── SME.cs
+│   │   ├── Category.cs
+│   │   └── SuggestionViewModel.cs
+│   │
+│   ├── Services/
+│   │   ├── SuggestionService.cs
+│   │   ├── SMEProvider.cs
+│   │   ├── CategoryService.cs
+│   │   └── FilterService.cs
+│   │
+│   ├── Helpers/
+│   │   ├── DropdownHelper.cs
+│   │   └── ExcelHelper.cs
+│   │
+│   └── Constants/
+│       └── SheetNames.cs               # Optional: centralize Excel sheet names
+
+├── FSHelpdeskAssistant.Data/           # Excel-based data access layer
+│   ├── Excel/
+│   │   ├── ExcelSuggestionRepository.cs
+│   │   ├── ExcelSMERepository.cs
+│   │   └── ExcelCategoryRepository.cs
+│   │
+│   └── Interfaces/
+│       ├── ISuggestionRepository.cs
+│       ├── ISMERepository.cs
+│       └── ICategoryRepository.cs
+
+├── FSHelpdeskAssistant.Desktop/        # WinForms UI
+│   ├── Form1.cs
+│   ├── Form1.Designer.cs
+│   ├── Program.cs
+│   ├── Controls/
+│   │   └── SMEPanel.cs (optional)
+│   └── DependencyInjection.cs          # Register services and repositories
+
+├── FSHelpdeskAssistant.Web/            # (Future) ASP.NET Core Web App
+│   ├── Controllers/
+│   ├── Views/
+│   ├── Pages/
+│   └── Program.cs / Startup.cs
+
+└── FSHelpdeskAssistant.Tests/          # Unit tests for Core & Data
+    ├── Services/
+    ├── Repositories/
+    └── TestData/
+
+[Application ▼] [Category ▼] [Subcategory ▼]
+[Keyword Search: ____________] [Search 🔍]
+
+[SUGGESTED ERRORS LIST]
+┌──────────-───────────────────────────────────────────────────────────┐   ┌────────────┐
+│ DatagridSuggestions                                                  │   │ SME Panel  │
+│ Error L3 BA Application Category Subcategory .                       │   │ L3: [_____]│
+│                                                                      │   │ BA: [_____]│
+└───────────-───────────────────────────────────-──────────────────────┘   └────────────┘
